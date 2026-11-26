@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TicketDesk | Central de chamados</title>
+  <meta name="description" content="Sistema simples de chamados: abra solicitações com prioridade, acompanhe o status e registre cada atualização.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <h1 class="marca"><span aria-hidden="true">🎫</span> Ticket<b>Desk</b></h1>
+      <button class="btn largo" id="novo">+ Abrir chamado</button>
+      <nav class="filas" id="filas" aria-label="Filas"></nav>
+      <div class="sla" id="sla"></div>
+    </aside>
+
+    <main class="principal">
+      <header class="barra">
+        <label class="busca"><span class="sr">Buscar chamados</span><input type="search" id="busca" placeholder="Buscar por número, título ou solicitante…"></label>
+        <select id="f-prio" aria-label="Prioridade"><option value="">Prioridade</option></select>
+        <select id="f-cat" aria-label="Categoria"><option value="">Categoria</option></select>
+        <select id="ordem" aria-label="Ordenar"><option value="recentes">Recentes</option><option value="prioridade">Urgentes primeiro</option><option value="antigos">Antigos</option><option value="atualizados">Atualizados</option></select>
+      </header>
+
+      <div class="corpo">
+        <section class="lista" aria-label="Chamados"><ul id="lista"></ul></section>
+        <section class="detalhe" id="detalhe" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="dlg-novo" aria-labelledby="dn-titulo">
+    <form method="dialog" class="form" id="form-novo">
+      <div class="form__topo"><h2 id="dn-titulo">Abrir chamado</h2><button class="fechar" value="cancelar" formnovalidate aria-label="Fechar">×</button></div>
+      <label>Título*<input id="n-titulo" required maxlength="90" placeholder="Resumo do problema em uma frase"></label>
+      <label>Descrição*<textarea id="n-desc" required rows="5" maxlength="2000" placeholder="O que aconteceu? Desde quando? Já tentou alguma coisa?"></textarea></label>
+      <div class="grade">
+        <label>Solicitante*<input id="n-solic" required maxlength="50"></label>
+        <label>Setor<input id="n-setor" maxlength="40" list="setores"></label>
+        <label>Categoria<select id="n-cat"></select></label>
+        <label>Prioridade<select id="n-prio"></select></label>
+      </div>
+      <datalist id="setores"></datalist>
+      <p class="nota" id="n-prazo"></p>
+      <div class="form__rodape"><span></span><button class="btn claro" value="cancelar" formnovalidate>Cancelar</button><button class="btn" value="salvar">Abrir chamado</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
